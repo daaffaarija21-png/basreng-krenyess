@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="id">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>QR Ulasan - Basreng Krenyess</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <style>
     .qr-page {
@@ -106,6 +108,22 @@
     }
 
     @media print {
+      @page {
+        size: auto;
+        margin: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
       body * {
         visibility: hidden;
       }
@@ -113,34 +131,60 @@
       .print-sticker,
       .print-sticker * {
         visibility: visible;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .print-sticker {
-        position: absolute;
-        inset: 20mm auto auto 50%;
+        position: fixed;
+        left: 50%;
+        top: 12mm;
         transform: translateX(-50%);
         width: 80mm;
         max-width: none;
+        margin: 0;
+        min-height: 108mm;
         border: 2px solid var(--green-dark);
         page-break-after: avoid;
+        break-after: avoid;
+        background: var(--cream) !important;
+      }
+
+      .print-sticker::before {
+        background: var(--green-light) !important;
+      }
+
+      .print-sticker::after {
+        background: var(--red) !important;
       }
 
       .print-sticker canvas {
         width: 55mm;
       }
+
+      .print-sticker h2 {
+        color: var(--green-dark) !important;
+      }
+
+      .print-sticker p {
+        color: var(--red) !important;
+      }
     }
   </style>
 </head>
+
 <body>
   <main class="qr-page">
     <div class="page-shell">
       <h1 class="section-title">QR Ulasan Pembeli</h1>
-      <p class="section-lead">Isi URL website yang sudah online, lalu unduh QR resolusi tinggi atau cetak versi stiker.</p>
+      <p class="section-lead">Isi URL website yang sudah online, lalu unduh QR resolusi tinggi atau cetak versi stiker.
+      </p>
 
       <section class="card qr-controls">
         <div class="field">
           <label for="website-url">URL website yang sudah online</label>
-          <input id="website-url" class="text-input" type="url" placeholder="https://nama-pengguna.github.io/basreng-krenyess/">
+          <input id="website-url" class="text-input" type="url"
+            placeholder="https://nama-pengguna.github.io/basreng-krenyess/">
         </div>
         <button id="generate-button" class="button button-primary" type="button">Buat QR Code</button>
         <p id="qr-status" class="form-status" aria-live="polite"></p>
@@ -167,4 +211,5 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="js/qr.js"></script>
 </body>
+
 </html>
