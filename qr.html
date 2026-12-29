@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Ulasan - Basreng Krenyess</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .qr-page {
+      min-height: 100vh;
+      padding: 28px 0;
+      background: var(--cream);
+    }
+
+    .qr-controls {
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+
+    .qr-preview {
+      display: grid;
+      place-items: center;
+      min-height: 300px;
+      padding: 24px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    #qr-canvas {
+      max-width: 100%;
+      background: #fff;
+    }
+
+    .print-sticker {
+      width: 100%;
+      max-width: 520px;
+      margin: 24px auto 0;
+      padding: 28px 20px;
+      background: #fff;
+      border: 3px solid #000;
+      border-radius: 18px;
+      color: #000;
+      text-align: center;
+    }
+
+    .print-sticker h2 {
+      margin: 0 0 10px;
+      font-size: 2.2rem;
+    }
+
+    .print-sticker p {
+      margin: 14px 0 0;
+      font-family: "Lilita One", cursive;
+      font-size: 1.7rem;
+    }
+
+    .print-sticker canvas {
+      width: 320px;
+      max-width: 100%;
+      height: auto;
+      background: #fff;
+    }
+
+    .qr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .qr-actions .button {
+      flex: 1 1 180px;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+
+      .print-sticker,
+      .print-sticker * {
+        visibility: visible;
+      }
+
+      .print-sticker {
+        position: absolute;
+        inset: 20mm auto auto 50%;
+        transform: translateX(-50%);
+        width: 80mm;
+        max-width: none;
+        border: 2px solid #000;
+        page-break-after: avoid;
+      }
+
+      .print-sticker canvas {
+        width: 55mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="qr-page">
+    <div class="page-shell">
+      <h1 class="section-title">QR Ulasan Pembeli</h1>
+      <p class="section-lead">Isi URL website yang sudah online, lalu unduh QR resolusi tinggi atau cetak versi stiker.</p>
+
+      <section class="card qr-controls">
+        <div class="field">
+          <label for="website-url">URL website yang sudah online</label>
+          <input id="website-url" class="text-input" type="url" placeholder="https://nama-pengguna.github.io/basreng-krenyess/">
+        </div>
+        <button id="generate-button" class="button button-primary" type="button">Buat QR Code</button>
+        <p id="qr-status" class="form-status" aria-live="polite"></p>
+
+        <div class="qr-actions">
+          <button id="download-button" class="button button-secondary" type="button" disabled>Unduh PNG Tinggi</button>
+          <button id="print-button" class="button button-primary" type="button" disabled>Cetak Stiker</button>
+        </div>
+      </section>
+
+      <section class="qr-preview" aria-label="Pratinjau QR code">
+        <canvas id="qr-canvas" width="1200" height="1200"></canvas>
+      </section>
+
+      <section class="print-sticker" id="print-sticker">
+        <h2>Basreng Krenyess</h2>
+        <canvas id="sticker-qr" width="1200" height="1200"></canvas>
+        <p>Scan &amp; kasih ulasanmu!</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/qr.js"></script>
+</body>
+</html>

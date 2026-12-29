@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin - Basreng Krenyess</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-shell admin-header">
+      <div>
+        <p class="eyebrow">Halaman Admin</p>
+        <h1>Basreng Krenyess</h1>
+        <p class="tagline">Kelola ulasan dan pesanan masuk.</p>
+      </div>
+      <button id="logout-button" class="button button-secondary" type="button" hidden>Logout</button>
+    </div>
+  </header>
+
+  <main class="page-shell section">
+    <section id="login-panel" class="card login-card">
+      <h2 class="section-title">Login Admin</h2>
+      <p class="section-lead">Password disimpan aman di Google Apps Script, bukan di halaman ini.</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="admin-password">Password</label>
+          <input id="admin-password" class="text-input" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="button button-primary" type="submit">Masuk</button>
+        <p id="login-status" class="form-status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="admin-panel" hidden>
+      <div class="admin-toolbar">
+        <h2 class="section-title">Ulasan</h2>
+        <label for="review-filter">Filter status</label>
+        <select id="review-filter" class="text-input">
+          <option value="Semua">Semua</option>
+          <option value="Menunggu">Menunggu</option>
+          <option value="Disetujui">Disetujui</option>
+          <option value="Disembunyikan">Disembunyikan</option>
+        </select>
+      </div>
+      <div id="reviews-admin" class="admin-list" aria-live="polite"></div>
+
+      <div class="admin-toolbar order-admin-toolbar">
+        <h2 class="section-title">Pesanan</h2>
+        <label for="order-filter">Filter status</label>
+        <select id="order-filter" class="text-input">
+          <option value="Semua">Semua</option>
+          <option value="Baru">Baru</option>
+          <option value="Diproses">Diproses</option>
+          <option value="Selesai">Selesai</option>
+          <option value="Dibatalkan">Dibatalkan</option>
+        </select>
+      </div>
+      <div id="orders-admin" class="admin-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

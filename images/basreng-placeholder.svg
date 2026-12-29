@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#FFF8E1"/>
+  <circle cx="600" cy="430" r="330" fill="#C6E25A"/>
+  <g fill="#1F4D24">
+    <ellipse cx="430" cy="360" rx="145" ry="90" transform="rotate(-25 430 360)"/>
+    <ellipse cx="650" cy="300" rx="145" ry="90" transform="rotate(18 650 300)"/>
+    <ellipse cx="770" cy="500" rx="145" ry="90" transform="rotate(-18 770 500)"/>
+    <ellipse cx="480" cy="560" rx="145" ry="90" transform="rotate(22 480 560)"/>
+  </g>
+  <g fill="#C92A1D">
+    <circle cx="520" cy="390" r="18"/>
+    <circle cx="710" cy="430" r="15"/>
+    <circle cx="590" cy="590" r="17"/>
+  </g>
+  <text x="600" y="790" text-anchor="middle" font-family="Arial, sans-serif" font-size="54" font-weight="bold" fill="#1F4D24">Foto Produk Basreng</text>
+</svg>
