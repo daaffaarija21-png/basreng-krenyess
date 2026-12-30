@@ -20,7 +20,7 @@
         <span class="price">Rp15.000</span>
       </div>
       <div class="product-photo">
-        <img src="images/basreng.jpg" alt="Foto Basreng Krenyess">
+        <img src="images/basreng-placeholder.svg" alt="Foto placeholder produk Basreng Krenyess">
       </div>
     </div>
   </header>
@@ -36,12 +36,40 @@
             <input id="order-name" name="nama" class="text-input" maxlength="60" autocomplete="name" required>
           </div>
           <div class="field">
+            <label for="order-product">Produk</label>
+            <select id="order-product" name="produk" class="text-input" required>
+              <option value="">Pilih produk</option>
+              <option value="Basreng pedas asin daun jeruk">Basreng pedas asin daun jeruk</option>
+              <option value="Kerupuk warna-warni">Kerupuk warna-warni</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="order-option">Pilihan ukuran/harga</label>
+            <select id="order-option" name="pilihan" class="text-input" required>
+              <option value="">Pilih produk dahulu</option>
+            </select>
+          </div>
+          <div class="field" id="cracker-state-field" hidden>
+            <label for="order-cracker-state">Kondisi kerupuk</label>
+            <select id="order-cracker-state" name="kondisi" class="text-input">
+              <option value="">Pilih kondisi</option>
+              <option value="Matang">Matang</option>
+              <option value="Setengah matang">Setengah matang</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="order-address">Alamat pengiriman</label>
             <textarea id="order-address" name="alamat" class="text-area" maxlength="300" autocomplete="street-address" required></textarea>
+            <button id="find-address-button" class="button button-secondary map-button" type="button">Cari nama jalan/tempat di Google Maps</button>
+            <p class="optional">Setelah menemukan alamat, salin dan tempel ke kolom alamat di atas.</p>
           </div>
           <div class="field">
             <label for="order-quantity">Jumlah (pak)</label>
             <input id="order-quantity" name="jumlah" type="number" class="text-input" min="1" max="100" value="1" required>
+          </div>
+          <div class="field">
+            <label for="order-flavor">Permintaan rasa <span class="optional">(opsional)</span></label>
+            <textarea id="order-flavor" name="request_rasa" class="text-area" maxlength="500" placeholder="Contoh: pedas banget atau biasa"></textarea>
           </div>
           <div class="field">
             <label for="order-note">Catatan <span class="optional">(opsional)</span></label>
