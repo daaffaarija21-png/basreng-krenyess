@@ -33,7 +33,12 @@ const CONFIG = {
     'alamat',
     'jumlah',
     'catatan',
-    'status'
+    'status',
+    'produk',
+    'pilihan',
+    'kondisi',
+    'request_rasa',
+    'harga_estimasi'
   ],
   ORDER_PENDING_STATUS: 'Baru',
   ORDER_PROCESSING_STATUS: 'Diproses',
@@ -71,6 +76,8 @@ function setup() {
     orderSheet = spreadsheet.insertSheet(CONFIG.ORDER_SHEET_NAME);
   }
 
+  migrateOldOrderRows(orderSheet);
+
   const orderHeaderRange = orderSheet.getRange(1, 1, 1, CONFIG.ORDER_HEADERS.length);
   orderHeaderRange.setValues([CONFIG.ORDER_HEADERS]);
   orderHeaderRange.setFontWeight('bold');
@@ -94,6 +101,74 @@ function setup() {
   );
 
   SpreadsheetApp.flush();
+}
+
+function migrateOldOrderRows(orderSheet) {
+  const lastRow = orderSheet.getLastRow();
+  if (lastRow < 2) {
+    return;
+  }
+
+  const lastColumn = orderSheet.getLastColumn();
+  const headerValues = orderSheet.getRange(1, 1, 1, lastColumn).getDisplayValues()[0];
+  const isOriginalOrderSheet =
+    lastColumn === 7 &&
+    headerValues[0] === 'id' &&
+    headerValues[1] === 'tanggal' &&
+    headerValues[2] === 'nama' &&
+    headerValues[3] === 'alamat' &&
+    headerValues[4] === 'jumlah';
+
+  const isCurrentOrderSheet =
+    lastColumn === 11 &&
+    headerValues[0] === 'id' &&
+    headerValues[1] === 'tanggal' &&
+    headerValues[2] === 'nama' &&
+    headerValues[3] === 'produk' &&
+    headerValues[4] === 'pilihan';
+
+  if (!isOriginalOrderSheet && !isCurrentOrderSheet) {
+    return;
+  }
+
+  const sourceColumnCount = isOriginalOrderSheet ? 7 : 11;
+  const oldValues = orderSheet.getRange(2, 1, lastRow - 1, sourceColumnCount).getValues();
+  const migratedValues = oldValues.map(function(row) {
+    if (isOriginalOrderSheet) {
+      return [
+        row[0],
+        row[1],
+        row[2],
+        row[3],
+        row[4],
+        row[5],
+        row[6],
+        '',
+        '',
+        '',
+        '',
+        ''
+      ];
+    }
+
+    return [
+      row[0],
+      row[1],
+      row[2],
+      row[7],
+      row[5],
+      row[9],
+      row[10],
+      row[3],
+      row[4],
+      '',
+      row[8],
+      row[6]
+    ];
+  });
+
+  orderSheet.getRange(2, 1, migratedValues.length, CONFIG.ORDER_HEADERS.length)
+    .setValues(migratedValues);
 }
 
 function doGet(e) {
@@ -252,6 +327,9 @@ function submitOrder(payload) {
 
   const name = sanitizeText(payload.nama, CONFIG.MAX_NAME_LENGTH, false);
   const address = sanitizeText(payload.alamat, CONFIG.MAX_ADDRESS_LENGTH, false);
+  const product = String(payload.produk || '').trim();
+  const option = String(payload.pilihan || '').trim();
+  const flavorRequest = sanitizeText(payload.request_rasa, CONFIG.MAX_COMMENT_LENGTH, true);
   const note = sanitizeText(payload.catatan, CONFIG.MAX_COMMENT_LENGTH, true);
   const quantity = Number(payload.jumlah);
 
@@ -262,6 +340,39 @@ function submitOrder(payload) {
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > CONFIG.MAX_QUANTITY) {
     throw new Error('Jumlah pesanan harus berupa angka dari 1 sampai 100.');
   }
+
+  const productPrices = {
+    'Basreng pedas asin daun jeruk|Rp15.000 - 1 pak': 15000,
+    'Basreng pedas asin daun jeruk|Rp30.000 - pak besar': 30000,
+    'Kerupuk warna-warni|Rp25.000 - ukuran kecil': 25000,
+    'Kerupuk warna-warni|Rp50.000 - ukuran besar': 50000,
+    'Kerupuk warna-warni|Rp15.000 - ukuran kecil': 15000,
+    'Kerupuk warna-warni|Rp35.000 - ukuran besar': 35000
+  };
+  const productKey = product + '|' + option;
+  const unitPrice = productPrices[productKey];
+
+  if (!unitPrice) {
+    throw new Error('Pilihan produk tidak valid.');
+  }
+
+  const state = String(payload.kondisi || '').trim();
+  if (product.indexOf('Kerupuk') === 0 && ['Bantet', 'Matang/melembung'].indexOf(state) === -1) {
+    throw new Error('Pilih tipe kerupuk bantet atau matang/melembung.');
+  }
+
+  const crackerCombination = {
+    'Bantet|Rp25.000 - ukuran kecil': true,
+    'Bantet|Rp50.000 - ukuran besar': true,
+    'Matang/melembung|Rp15.000 - ukuran kecil': true,
+    'Matang/melembung|Rp35.000 - ukuran besar': true
+  };
+
+  if (product.indexOf('Kerupuk') === 0 && !crackerCombination[state + '|' + option]) {
+    throw new Error('Tipe dan ukuran kerupuk tidak cocok.');
+  }
+
+  const estimatedPrice = unitPrice * quantity;
 
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) {
@@ -277,7 +388,12 @@ function submitOrder(payload) {
       toSheetText(address),
       quantity,
       toSheetText(note),
-      CONFIG.ORDER_PENDING_STATUS
+      CONFIG.ORDER_PENDING_STATUS,
+      toSheetText(product),
+      toSheetText(option),
+      toSheetText(state),
+      toSheetText(flavorRequest),
+      estimatedPrice
     ]);
     SpreadsheetApp.flush();
   } finally {
