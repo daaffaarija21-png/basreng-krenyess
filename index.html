@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Berikan ulasan untuk Basreng Krenyess rasa pedas asin daun jeruk.">
   <title>Basreng Krenyess - Beri Ulasan</title>
+  <link rel="icon" type="image/svg+xml" href="images/maskot/maskot-avatar.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
@@ -12,66 +13,100 @@
 </head>
 <body>
   <header class="site-header">
+    <div class="hero-rays" aria-hidden="true"></div>
+    <div class="leaf leaf-one" aria-hidden="true"></div>
+    <div class="leaf leaf-two" aria-hidden="true"></div>
+    <div class="chili chili-one" aria-hidden="true"></div>
+    <div class="chili chili-two" aria-hidden="true"></div>
     <div class="page-shell header-inner">
-      <div>
+      <div class="hero-copy">
         <p class="eyebrow">Cemilan pedas gurih</p>
         <h1>Basreng Krenyess</h1>
         <p class="tagline">Pedas, asin, dan aromanya daun jeruk. Renyahnya bikin susah berhenti!</p>
-        <span class="price">Rp15.000</span>
+        <div class="hero-badges">
+          <span class="price">Mulai Rp15.000</span>
+          <span class="spicy-badge">Pedas Nagih!</span>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#pesan">Pesan Sekarang</a>
+          <a class="button button-secondary" href="#ulasan">Lihat Ulasan</a>
+        </div>
       </div>
       <div class="product-photo">
-        <img src="images/basreng.jpg" alt="Foto Basreng Krenyess">
+        <img src="images/basreng.jpg" alt="Foto produk Basreng Krenyess" onerror="this.onerror=null;this.src='images/basreng-placeholder.svg';">
       </div>
     </div>
   </header>
 
   <main>
-    <section class="section order-section">
+    <section id="pesan" class="section order-section">
       <div class="page-shell">
         <h2 class="section-title">Pesan Basreng</h2>
         <p class="section-lead">Isi data pesanan, simpan ke sistem, lalu lanjutkan konfirmasi melalui WhatsApp.</p>
         <form id="order-form" class="card order-card" novalidate>
-          <div class="field">
+          <div class="field order-field">
             <label for="order-name">Nama</label>
             <input id="order-name" name="nama" class="text-input" maxlength="60" autocomplete="name" required>
           </div>
-          <div class="field">
+          <div class="field order-field order-field-full">
             <label for="order-product">Produk</label>
-            <select id="order-product" name="produk" class="text-input" required>
+            <div class="product-card-list" role="radiogroup" aria-label="Pilih produk">
+              <button class="product-card" type="button" data-product="Basreng pedas asin daun jeruk">
+                <span class="product-card-kicker">Favorit pedas</span>
+                <strong>Basreng Daun Jeruk</strong>
+                <span>Rp15.000 / Rp30.000</span>
+                <small>Pedas asin • aroma daun jeruk</small>
+              </button>
+              <button class="product-card" type="button" data-product="Kerupuk warna-warni">
+                <span class="product-card-kicker">Pilihan kriuk</span>
+                <strong>Kerupuk Warna-warni</strong>
+                <span>Kecil Rp15.000–Rp25.000 • Besar Rp35.000–Rp50.000</span>
+                <small>Pilih bantet atau matang/melembung</small>
+              </button>
+            </div>
+            <select id="order-product" name="produk" class="text-input visually-hidden" required tabindex="-1">
               <option value="">Pilih produk</option>
               <option value="Basreng pedas asin daun jeruk">Basreng pedas asin daun jeruk</option>
               <option value="Kerupuk warna-warni">Kerupuk warna-warni</option>
             </select>
           </div>
-          <div class="field">
+          <div class="field order-field order-field-full">
             <label for="order-option">Pilihan ukuran/harga</label>
             <select id="order-option" name="pilihan" class="text-input" required>
               <option value="">Pilih produk dahulu</option>
             </select>
           </div>
-          <div class="field" id="cracker-state-field" hidden>
-            <label for="order-cracker-state">Kondisi kerupuk</label>
+          <div class="field order-field order-field-full" id="cracker-state-field" hidden>
+            <label for="order-cracker-state">Tipe kerupuk</label>
             <select id="order-cracker-state" name="kondisi" class="text-input">
-              <option value="">Pilih kondisi</option>
-              <option value="Matang">Matang</option>
-              <option value="Setengah matang">Setengah matang</option>
+              <option value="">Pilih tipe kerupuk</option>
+              <option value="Bantet">Bantet</option>
+              <option value="Matang/melembung">Matang/melembung</option>
             </select>
           </div>
-          <div class="field">
+          <div class="field order-field order-field-full">
             <label for="order-address">Alamat pengiriman</label>
             <textarea id="order-address" name="alamat" class="text-area" maxlength="300" autocomplete="street-address" required></textarea>
             <button id="find-address-button" class="button button-secondary map-button" type="button">Cari nama jalan/tempat di Google Maps</button>
             <p class="optional">Setelah menemukan alamat, salin dan tempel ke kolom alamat di atas.</p>
           </div>
-          <div class="field">
+          <div class="field order-field">
             <label for="order-quantity">Jumlah (pak)</label>
-            <input id="order-quantity" name="jumlah" type="number" class="text-input" min="1" max="100" value="1" required>
+            <div class="quantity-stepper">
+              <button id="quantity-minus" type="button" aria-label="Kurangi jumlah">−</button>
+              <input id="order-quantity" name="jumlah" type="number" min="1" max="100" value="1" required>
+              <button id="quantity-plus" type="button" aria-label="Tambah jumlah">+</button>
+            </div>
           </div>
-          <div class="field">
+          <div class="field order-field">
+            <label>Estimasi total</label>
+            <output id="order-total" class="order-total" aria-live="polite">Rp0</output>
+          </div>
+          <div class="field order-field order-field-full">
             <label for="order-flavor">Permintaan rasa <span class="optional">(opsional)</span></label>
             <textarea id="order-flavor" name="request_rasa" class="text-area" maxlength="500" placeholder="Contoh: pedas banget atau biasa"></textarea>
           </div>
-          <div class="field">
+          <div class="field order-field order-field-full">
             <label for="order-note">Catatan <span class="optional">(opsional)</span></label>
             <textarea id="order-note" name="catatan" class="text-area" maxlength="500"></textarea>
           </div>
@@ -79,13 +114,13 @@
             <label for="order-website">Jangan isi kolom ini</label>
             <input id="order-website" name="website" tabindex="-1" autocomplete="off">
           </div>
-          <button id="order-button" class="button button-primary" type="submit">Simpan &amp; Pesan via WhatsApp</button>
+          <button id="order-button" class="button button-primary order-field-full" type="submit">Simpan &amp; Pesan via WhatsApp</button>
           <p id="order-status" class="form-status" aria-live="polite"></p>
         </form>
       </div>
     </section>
 
-    <section class="section">
+    <section id="ringkasan" class="section">
       <div class="page-shell">
         <h2 class="section-title">Ringkasan Ulasan</h2>
         <p class="section-lead">Hanya ulasan yang sudah disetujui admin yang ditampilkan.</p>
@@ -98,7 +133,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section id="ulasan" class="section">
       <div class="page-shell review-layout">
         <div>
           <h2 class="section-title">Kasih Ulasanmu</h2>
@@ -178,10 +213,20 @@
         </div>
 
         <div>
-          <h2 class="section-title">Ulasan Pembeli</h2>
-          <p class="section-lead">Ulasan terbaru ditampilkan paling atas.</p>
-          <div id="reviews" class="reviews-list" aria-live="polite">
-            <div class="empty-state">Memuat ulasan...</div>
+          <h2 class="section-title">Obrolan Pembeli</h2>
+          <p class="section-lead">Cerita pembeli yang sudah disetujui admin.</p>
+          <div class="chat-window">
+            <div class="chat-head">
+              <img src="images/maskot/maskot-avatar.svg" alt="Avatar Si Kriuk" onerror="this.src='images/basreng-placeholder.svg'">
+              <div>
+                <strong>Obrolan Pembeli</strong>
+                <span id="chat-count">Memuat ulasan...</span>
+              </div>
+            </div>
+            <div id="reviews" class="reviews-list chat-list" aria-live="polite">
+              <div class="empty-state">Memuat ulasan...</div>
+            </div>
+            <button id="new-reviews-button" class="new-reviews-button" type="button" hidden>Ulasan baru ↓</button>
           </div>
         </div>
       </div>
@@ -194,8 +239,27 @@
     </div>
   </footer>
 
+  <nav class="bottom-nav" aria-label="Menu utama">
+    <a href="#">Beranda</a>
+    <a href="#pesan">Pesan</a>
+    <a href="#ulasan">Ulasan</a>
+  </nav>
+
+  <dialog id="site-popup" class="site-popup">
+    <div class="popup-pattern"></div>
+    <button id="popup-close" class="popup-close" type="button" aria-label="Tutup popup">×</button>
+    <img id="popup-mascot" class="popup-mascot" src="images/maskot/maskot-halo.svg" alt="Maskot Si Kriuk">
+    <div class="popup-body">
+      <h2 id="popup-title"></h2>
+      <div id="popup-content"></div>
+      <div id="popup-actions" class="popup-actions"></div>
+    </div>
+  </dialog>
+
   <script src="config.js"></script>
+  <script src="js/popup.js"></script>
   <script src="js/order.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/maskot-gerak.js"></script>
 </body>
 </html>
