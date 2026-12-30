@@ -74,7 +74,7 @@
       renderReviews();
       renderOrders();
     } catch (error) {
-      alert(error.message || 'Sesi admin tidak valid.');
+      showPopup('Sesi admin berakhir', 'ups', error.message || 'Sesi admin tidak valid.');
       logout();
     }
   }
@@ -247,7 +247,7 @@
 
         await loadData();
       } catch (error) {
-        alert(error.message || 'Balasan gagal disimpan.');
+        showPopup('Balasan gagal disimpan', 'ups', error.message || 'Coba lagi.');
         submit.disabled = false;
         submit.textContent = 'Simpan Balasan';
       }
@@ -271,7 +271,7 @@
 
       await loadData();
     } catch (error) {
-      alert(error.message || 'Status gagal diperbarui.');
+      showPopup('Status gagal diperbarui', 'ups', error.message || 'Coba lagi.');
     }
   }
 
@@ -290,24 +290,20 @@
 
       await loadData();
     } catch (error) {
-      alert(error.message || 'Status pesanan gagal diperbarui.');
+      showPopup('Status pesanan gagal diperbarui', 'ups', error.message || 'Coba lagi.');
     }
   }
 
   async function deleteReview(id) {
-    if (!confirm('Yakin ingin menghapus ulasan ini?')) {
-      return;
-    }
-
-    await deleteItem('adminDelete', id, 'Ulasan');
+    showDeletePopup('Hapus ulasan?', 'Ulasan ini akan dihapus permanen.', function() {
+      deleteItem('adminDelete', id, 'Ulasan');
+    });
   }
 
   async function deleteOrder(id) {
-    if (!confirm('Yakin ingin menghapus pesanan ini?')) {
-      return;
-    }
-
-    await deleteItem('adminDeleteOrder', id, 'Pesanan');
+    showDeletePopup('Hapus pesanan?', 'Pesanan ini akan dihapus permanen.', function() {
+      deleteItem('adminDeleteOrder', id, 'Pesanan');
+    });
   }
 
   async function deleteItem(action, id, label) {
@@ -324,8 +320,28 @@
 
       await loadData();
     } catch (error) {
-      alert(error.message || label + ' gagal dihapus.');
+      showPopup(label + ' gagal dihapus', 'ups', error.message || 'Coba lagi.');
     }
+  }
+
+  function showDeletePopup(title, text, onConfirm) {
+    showPopup(title, 'ups', text, [
+      { label: 'Batal' },
+      { label: 'Ya, hapus', primary: true, onClick: onConfirm }
+    ]);
+  }
+
+  function showPopup(title, type, text, actions) {
+    if (!window.BasrengPopup) {
+      return;
+    }
+
+    window.BasrengPopup.open({
+      title: title,
+      type: type,
+      content: text,
+      actions: actions || [{ label: 'Oke', primary: true }]
+    });
   }
 
   function createActionButton(text, handler, danger) {
