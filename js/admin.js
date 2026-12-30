@@ -168,10 +168,14 @@
       const meta = document.createElement('p');
       meta.className = 'admin-meta';
       meta.textContent = 'Tanggal: ' + formatDate(order.tanggal) +
-        ' | Jumlah: ' + order.jumlah + ' pak';
+        ' | Jumlah: ' + order.jumlah + ' pak' +
+        ' | Estimasi: Rp' + Number(order.harga_estimasi || 0).toLocaleString('id-ID');
 
       card.append(title, status, meta);
+      appendTextBlock(card, 'Produk', order.produk);
+      appendTextBlock(card, 'Pilihan', order.pilihan);
       appendTextBlock(card, 'Alamat', order.alamat);
+      appendTextBlock(card, 'Permintaan rasa', order.request_rasa);
       appendTextBlock(card, 'Catatan', order.catatan);
 
       const select = document.createElement('select');
