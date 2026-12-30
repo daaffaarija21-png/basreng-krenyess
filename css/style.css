@@ -148,6 +148,16 @@ h1 {
   margin: 0 auto;
 }
 
+.map-button {
+  width: 100%;
+  margin-top: 10px;
+  background: var(--green-dark);
+}
+
+.order-card [hidden] {
+  display: none !important;
+}
+
 .order-total {
   margin: 0 0 18px;
   color: var(--green-dark);
