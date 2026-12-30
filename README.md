@@ -84,6 +84,22 @@ window.BASRENG_CONFIG = {
 - `WHATSAPP_NUMBER`: nomor admin tanpa tanda `+`.
 - `PRODUCT_PRICE`: harga satu pak dalam angka.
 
+## Pilihan produk dan pesanan
+
+Form pesanan saat ini menyediakan:
+
+- Basreng pedas asin daun jeruk:
+  - Rp15.000 untuk 1 pak.
+  - Rp30.000 untuk pak besar.
+- Kerupuk warna-warni:
+  - Rp20.000 untuk 1 pak.
+  - Rp40.000 untuk 1 pak sedang.
+  - Pilihan kondisi matang atau setengah matang.
+- Permintaan rasa untuk basreng dan kerupuk, misalnya "pedas banget" atau "biasa".
+- Tombol pencarian Google Maps untuk mencari nama jalan atau nama tempat. Setelah menemukan alamat, salin dan tempel ke kolom alamat.
+
+Setelah mengubah Apps Script, jalankan `setup()` sekali lagi agar header sheet `Pesanan` diperbarui. Pesanan lama tetap dipindahkan ke struktur baru secara otomatis.
+
 ## 3. Ganti foto dan harga
 
 ### Ganti foto
